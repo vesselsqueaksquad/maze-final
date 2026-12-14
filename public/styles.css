@@ -130,7 +130,7 @@ html,body{max-width:100%;overflow-x:hidden}
 /* Phones often exceed 760px CSS pixels after rotating to landscape. */
 @media (orientation:landscape) and (max-height:600px){
   .maze-header{position:relative}
-  .maze-header .health-status{position:absolute;left:14px;top:68px;z-index:5;margin:0;font-size:8px;line-height:1;color:#ffb46b;letter-spacing:.08em}
+  .maze-header .health-status{position:absolute;left:14px;top:68px;margin:0;font-size:8px;line-height:1;color:#a9b7a5;letter-spacing:.08em}
   .touch-controls{display:block;position:absolute;inset:0;pointer-events:none;z-index:2}
   .joystick{position:absolute;left:20px;bottom:max(28px,calc(env(safe-area-inset-bottom) + 12px));width:118px;height:118px;border:1px solid rgba(169,183,165,.65);border-radius:50%;background:rgba(22,37,31,.78);box-shadow:inset 0 0 0 10px rgba(22,37,31,.28),0 4px 12px rgba(0,0,0,.24);pointer-events:auto;touch-action:none}
   .joystick::before,.joystick::after{content:"";position:absolute;left:50%;top:50%;background:rgba(169,183,165,.28);transform:translate(-50%,-50%);pointer-events:none}
@@ -139,15 +139,6 @@ html,body{max-width:100%;overflow-x:hidden}
   .touch-action-stack{position:absolute;right:20px;bottom:max(28px,calc(env(safe-area-inset-bottom) + 12px));display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:auto}
   .touch-controls .touch-ability{width:112px;height:42px;border:1px solid #6e8872;border-radius:7px;background:rgba(22,37,31,.9);color:#d9f56a;font:500 10px 'DM Mono',monospace;pointer-events:auto;touch-action:none}
   .touch-controls .touch-action{position:relative;right:auto;left:auto;bottom:auto;width:72px;height:72px;border:1px solid #936e55;border-radius:50%;background:rgba(22,37,31,.9);color:#ffb46b;font:500 15px 'DM Mono',monospace;pointer-events:auto;touch-action:none}
-}
-/* Keep only the player list at the bottom of the mobile game view. */
-@media (max-width:760px), (orientation:landscape) and (max-height:600px){
-  .maze-layout{position:relative}
-  .room-sidebar{display:block;position:absolute;top:auto;bottom:max(10px,env(safe-area-inset-bottom));left:0;z-index:3;border:0;padding:10px 14px;background:rgba(22,37,31,.72);pointer-events:none}
-  .room-sidebar .controls{display:none !important;visibility:hidden}
-  .room-sidebar .small-kicker{display:block;margin:0;color:#8c9b8e}
-  .room-sidebar .small-kicker span{color:var(--lime);margin-left:7px}
-  .room-sidebar .player{display:flex;margin:6px 0;font-size:11px}
 }
 @media(min-width:761px){
   .canvas-wrap{padding:20px}
