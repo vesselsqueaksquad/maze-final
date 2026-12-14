@@ -222,6 +222,21 @@ const server = http.createServer((req, res) => {
 const wss = new WebSocket.Server({ server });
 wss.on('connection', socket => {
   let player;
+  function removePlayer() {
+    if (!player) return;
+    const leavingPlayer = player;
+    player = null;
+    cancelHealing(leavingPlayer);
+    const room = rooms.get(leavingPlayer.room);
+    if (!room) return;
+    room.players.delete(leavingPlayer.id);
+    if (leavingPlayer.id === room.hostId) room.hostId = room.players.keys().next().value || null;
+    if (room.starting && room.players.size < 2) {
+      clearTimeout(room.startTimer);
+      room.starting = false;
+    }
+    if (room.players.size) broadcast(room); else rooms.delete(leavingPlayer.room);
+  }
   socket.on('message', raw => {
     let message;
     try { message = JSON.parse(raw); } catch { return; }
@@ -241,6 +256,10 @@ wss.on('connection', socket => {
       socket.send(JSON.stringify({ type: 'joined', id, room: code }));
       if (spectator && room.endsAt) socket.send(JSON.stringify({ type: 'game-start', startedAt: room.startedAt, endsAt: room.endsAt }));
       broadcast(room);
+    }
+    if (message.type === 'leave' && player) {
+      removePlayer();
+      if (socket.readyState === WebSocket.OPEN) socket.close();
     }
     if (message.type === 'kick' && player) {
       const room = rooms.get(player.room);
@@ -380,17 +399,7 @@ wss.on('connection', socket => {
     }
   });
   socket.on('close', () => {
-    if (!player) return;
-    cancelHealing(player);
-    const room = rooms.get(player.room);
-    if (!room) return;
-    room.players.delete(player.id);
-    if (player.id === room.hostId) room.hostId = room.players.keys().next().value || null;
-    if (room.starting && room.players.size < 2) {
-      clearTimeout(room.startTimer);
-      room.starting = false;
-    }
-    if (room.players.size) broadcast(room); else rooms.delete(player.room);
+    removePlayer();
   });
 });
 
