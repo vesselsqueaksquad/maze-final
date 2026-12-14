@@ -1,0 +1,165 @@
+:root{--ink:#17251f;--paper:#f4f0e7;--lime:#d9f56a;--orange:#ff6b3d;--line:#c9c5ba;--muted:#778078}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:'Space Grotesk',sans-serif}.app-shell{min-height:100vh;display:grid;grid-template-columns:1.08fr .92fr}.intro-panel{padding:34px 5.8vw;display:flex;flex-direction:column;border-right:1px solid var(--line);background:linear-gradient(135deg,#eee9de,#f6f2e9)}.brand{font:500 14px 'DM Mono',monospace;letter-spacing:.12em;display:flex;align-items:center;gap:9px}.brand-mark{font-size:21px;color:var(--orange);line-height:0}.status-dot{width:7px;height:7px;background:#71c96a;border-radius:50%;display:inline-block;margin-left:3px}.intro-copy{margin:auto 0}.eyebrow,.small-kicker{font:500 11px 'DM Mono',monospace;letter-spacing:.16em;color:var(--orange)}h1{font-size:clamp(54px,7.2vw,104px);line-height:.94;letter-spacing:-.07em;margin:22px 0 30px;font-weight:600}h1 em{font-style:normal;color:var(--orange)}.lede{font-size:17px;line-height:1.55;max-width:410px;color:#59645d}.tip-card{display:flex;gap:14px;align-items:flex-start;font:13px/1.45 'DM Mono',monospace;color:#627067;margin-top:auto}.tip-icon{font-size:22px;color:var(--orange)}.tip-card strong{color:var(--ink);font-family:'Space Grotesk',sans-serif}.version{font:10px 'DM Mono',monospace;letter-spacing:.14em;color:#9ba097;margin:38px 0 0}.join-panel{display:grid;place-items:center;padding:40px;background:#e4f0cc}.join-card{width:min(100%,410px)}.card-heading{display:flex;justify-content:space-between;align-items:center}.tiny-badge{font:10px 'DM Mono',monospace;background:var(--ink);color:var(--lime);padding:5px 8px}h2{font-size:52px;line-height:.97;letter-spacing:-.06em;margin:29px 0 17px}.muted{color:#6d786f;margin-bottom:40px}.join-card label{display:block;font:10px 'DM Mono',monospace;letter-spacing:.12em;margin:23px 0;color:#6b756c}.join-card input{display:block;width:100%;border:0;border-bottom:1px solid #aab0a4;background:transparent;padding:12px 0 10px;font:18px 'Space Grotesk';color:var(--ink);outline:0}.join-card input:focus{border-color:var(--orange)}button{border:0;cursor:pointer;font:500 12px 'DM Mono',monospace;letter-spacing:.09em}.join-card button{background:var(--orange);color:#fff;padding:18px 20px;width:100%;margin-top:22px;display:flex;justify-content:space-between;transition:.2s}.join-card button:hover{background:var(--ink);transform:translateY(-2px)}.footnote{font:11px 'DM Mono',monospace;color:#87917f;margin-top:34px}.footnote span{color:#76ad52}.form-error{height:17px;color:#c53d2a;font:11px 'DM Mono',monospace}.maze-view{min-height:100vh;background:#16251f;color:#e6edd8}.maze-header{height:76px;padding:0 4vw;display:flex;align-items:center;border-bottom:1px solid #35473d}.maze-header .brand{color:#e6edd8}.room-label{margin-left:auto;margin-right:28px;font:11px 'DM Mono',monospace;letter-spacing:.1em;color:#8e9c8e}.room-label strong{color:var(--lime);font-size:15px;margin:0 10px}.room-label button{color:var(--lime);background:transparent;border:1px solid #53685a;padding:7px}.leave{background:transparent;color:#a5b0a2;border:1px solid #53685a;padding:10px 12px}.maze-layout{display:grid;grid-template-columns:190px 1fr;min-height:calc(100vh - 76px)}.room-sidebar{border-right:1px solid #35473d;padding:38px 25px}.room-sidebar .small-kicker{color:#8c9b8e}.room-sidebar .small-kicker span{color:var(--lime);margin-left:7px}.player{display:flex;align-items:center;gap:9px;font-size:13px;margin:18px 0}.player-dot{width:9px;height:9px;border-radius:50%;border:2px solid #16251f;outline:1px solid currentColor}.you{color:var(--lime);font-size:10px;margin-left:auto}.controls{position:absolute;bottom:32px;font:11px/1.5 'DM Mono',monospace;color:#7e8d82}.keys{display:grid;grid-template-columns:repeat(3,25px);gap:4px;margin:14px 0}.keys span{height:25px;border:1px solid #506459;display:grid;place-items:center;color:#a9b7a5}.keys span:nth-child(2){grid-column:2}.keys span:nth-child(3){grid-column:1;grid-row:2}.keys span:nth-child(4){grid-column:2;grid-row:2}.keys span:nth-child(5){grid-column:3;grid-row:2}.canvas-wrap{display:flex;align-items:center;justify-content:center;position:relative;padding:40px}.canvas-wrap canvas{width:min(90vw,900px);height:auto;image-rendering:pixelated;border:1px solid #496052;background:#1b3027}.canvas-note{position:absolute;bottom:25px;font:10px 'DM Mono',monospace;letter-spacing:.13em;color:#687a6d}.canvas-note span{color:var(--orange);padding:0 8px}@media(max-width:760px){.app-shell{grid-template-columns:1fr}.intro-panel{min-height:55vh;border-right:0}.intro-copy{margin:70px 0 45px}h1{font-size:58px}.join-panel{padding:55px 25px}.maze-header{padding:0 18px}.maze-header .brand{font-size:11px}.room-label{margin-right:8px}.room-label button{display:none}.leave{font-size:9px}.maze-layout{grid-template-columns:1fr}.room-sidebar{position:absolute;z-index:2;border:0;padding:20px}.room-sidebar .controls{display:none}.room-sidebar .small-kicker,.player{display:none}.canvas-wrap{padding:85px 15px 60px}.canvas-note{bottom:20px;font-size:8px}}
+/* Player camera viewport: browser zoom changes scale, never the visible world area. */
+.canvas-wrap{overflow:hidden}
+.canvas-wrap canvas{display:block;aspect-ratio:900 / 650}
+.touch-controls{display:none}
+@media(max-width:760px){
+  html,body{min-width:0;overflow-x:hidden}
+  body{min-height:100svh}
+  .app-shell{display:flex;flex-direction:column;min-height:100svh}
+  .intro-panel{min-height:54svh;padding:max(24px,env(safe-area-inset-top)) 24px 24px;border-right:0}
+  .intro-copy{margin:clamp(38px,12svh,100px) 0 32px}
+  h1{font-size:clamp(52px,15vw,76px);margin:16px 0 20px}
+  .lede{font-size:16px;line-height:1.45}
+  .tip-card{margin-top:auto}
+  .join-panel{display:block;min-height:46svh;padding:30px 24px max(30px,env(safe-area-inset-bottom))}
+  .join-card{max-width:none}
+  h2{font-size:clamp(42px,13vw,58px);margin:24px 0 14px}
+  .muted{margin-bottom:26px}
+  .join-card input{font-size:17px}
+  .mode-button,.join-card button{min-height:54px}
+  .maze-view{height:100svh;min-height:100svh;overflow:hidden}
+  .maze-header{height:auto;min-height:104px;padding:max(12px,env(safe-area-inset-top)) 14px 12px;gap:9px;flex-wrap:wrap;align-content:center}
+  .maze-header .brand{flex:1 0 100%;font-size:11px}
+  .game-status{order:2;flex:1 1 auto;margin:0;font-size:9px;white-space:nowrap}
+  .ability-status,.health-status{order:3;margin:0;font-size:9px;white-space:nowrap}
+  .heal-meter{order:4;width:54px;margin:0}
+  .start-game{order:5;margin:0;padding:9px 10px;font-size:9px}
+  .room-label{order:6;flex:1 1 auto;margin:0;font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .room-label strong{font-size:12px;margin:0 4px}
+  .leave{order:7;padding:9px 10px;font-size:9px;white-space:nowrap}
+  .maze-layout{display:block;height:calc(100svh - 104px);min-height:0;position:relative}
+  .room-sidebar{display:none}
+  .canvas-wrap{height:100%;min-height:0;padding:10px 10px max(28px,env(safe-area-inset-bottom));overflow:hidden}
+  .canvas-wrap canvas{width:min(100%,900px);max-height:100%;object-fit:contain}
+  .canvas-note{bottom:max(10px,env(safe-area-inset-bottom));font-size:8px;white-space:nowrap}
+  .touch-controls{display:grid;position:absolute;left:20px;bottom:max(28px,calc(env(safe-area-inset-bottom) + 12px));grid-template-columns:repeat(3,46px);grid-template-rows:repeat(2,46px);gap:5px;z-index:2;touch-action:none}
+  .touch-controls button{width:46px;height:46px;padding:0;border:1px solid #6e8872;background:rgba(22,37,31,.9);color:#d9f56a;font:500 13px 'DM Mono',monospace;border-radius:7px;touch-action:none;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+  .touch-controls button:first-child{grid-column:2}
+  .touch-controls button:nth-child(2){grid-column:1;grid-row:2}
+  .touch-controls button:nth-child(3){grid-column:2;grid-row:2}
+  .touch-controls button:nth-child(4){grid-column:3;grid-row:2}
+  .touch-controls .touch-action{position:absolute;left:calc(100% + 18px);bottom:0;color:#ffb46b;border-color:#936e55}
+  .touch-controls button.pressed{background:#ff6b3d;color:#fff;transform:translateY(2px);box-shadow:none}
+}
+@media(max-width:390px){
+  .maze-header{min-height:112px}
+  .maze-layout{height:calc(100svh - 112px)}
+  .ability-status,.health-status{font-size:8px}
+  .start-game{max-width:104px;overflow:hidden;text-overflow:ellipsis}
+}
+.orientation-lock{display:none}
+@media(max-width:760px) and (orientation:portrait){
+  .maze-view.portrait-lock .orientation-lock{display:grid;position:absolute;inset:0;z-index:20;place-items:center;background:rgba(13,29,23,.98);padding:24px;text-align:center}
+  .orientation-lock-card{display:grid;gap:14px;place-items:center;color:#e6edd8;font:14px/1.5 'DM Mono',monospace;letter-spacing:.06em}
+  .orientation-lock-card strong{color:#d9f56a;font:600 22px/1 'Space Grotesk',sans-serif;letter-spacing:-.03em}
+  .orientation-lock-card span:last-child{color:#a9b7a5;font-size:12px;letter-spacing:0}
+  .orientation-icon{display:grid;place-items:center;width:66px;height:66px;border:1px solid #6e8872;border-radius:50%;color:#ffb46b;font:34px/1 'Space Grotesk',sans-serif;transform:rotate(-45deg)}
+}
+@media(max-width:760px) and (orientation:landscape){
+  .touch-controls{display:block;inset:0;pointer-events:none}
+  .joystick{position:absolute;left:20px;bottom:max(28px,calc(env(safe-area-inset-bottom) + 12px));width:118px;height:118px;border:1px solid rgba(169,183,165,.65);border-radius:50%;background:rgba(22,37,31,.78);box-shadow:inset 0 0 0 10px rgba(22,37,31,.28),0 4px 12px rgba(0,0,0,.24);pointer-events:auto;touch-action:none}
+  .joystick::before,.joystick::after{content:"";position:absolute;left:50%;top:50%;background:rgba(169,183,165,.28);transform:translate(-50%,-50%);pointer-events:none}
+  .joystick::before{width:1px;height:78px}.joystick::after{width:78px;height:1px}
+  .joystick-knob{position:absolute;left:50%;top:50%;width:52px;height:52px;border:1px solid #d9f56a;border-radius:50%;background:rgba(91,117,77,.9);box-shadow:0 3px 8px rgba(0,0,0,.35);transform:translate(-50%,-50%);pointer-events:none}
+  .touch-action-stack{position:absolute;right:20px;bottom:max(28px,calc(env(safe-area-inset-bottom) + 12px));display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:auto}
+  .touch-controls .touch-ability{width:112px;height:42px;border:1px solid #6e8872;border-radius:7px;background:rgba(22,37,31,.9);color:#d9f56a;font:500 10px 'DM Mono',monospace;pointer-events:auto;touch-action:none}
+  .touch-controls .touch-action{position:relative;right:auto;left:auto;bottom:auto;width:72px;height:72px;border:1px solid #936e55;border-radius:50%;background:rgba(22,37,31,.9);color:#ffb46b;font:500 15px 'DM Mono',monospace;pointer-events:auto;touch-action:none}
+  .touch-controls .touch-ability.pressed{background:#ff6b3d;color:#fff;transform:translateY(2px);box-shadow:none}
+  .touch-controls .touch-action.pressed{background:#ff6b3d;color:#fff;transform:translateY(2px);box-shadow:none}
+}
+.qr-button{background:transparent;color:#d9f56a;border:1px solid #53685a;padding:7px 9px;margin-right:12px}
+.qr-button:hover{background:#d9f56a;color:#17251f}
+.qr-modal{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:24px;background:rgba(8,18,14,.82)}
+.qr-modal[hidden]{display:none}
+.qr-card{position:relative;width:min(100%,380px);padding:32px;background:#e4f0cc;color:#17251f;text-align:center;box-shadow:0 18px 70px rgba(0,0,0,.35)}
+.qr-card .small-kicker{color:#ff6b3d;margin:0}
+.qr-card h2{margin:12px 0 20px;font-size:42px}
+.qr-close{position:absolute;top:12px;right:12px;width:34px;height:34px;padding:0;background:transparent;color:#17251f;font:24px/1 'Space Grotesk',sans-serif}
+.qr-close:hover{color:#ff6b3d}
+.qr-image{display:block;width:min(100%,280px);aspect-ratio:1;margin:0 auto;background:#fff;padding:10px;image-rendering:auto}
+.qr-room{margin:18px 0 8px;font:11px 'DM Mono',monospace;letter-spacing:.1em;color:#6d786f}.qr-room strong{color:#ff6b3d;font-size:16px;margin-left:8px}
+.qr-help{margin:0;color:#6d786f;font:12px/1.45 'DM Mono',monospace}
+@media(max-width:760px){
+  .qr-button{order:8;margin:0;padding:9px 10px;font-size:9px}
+  .qr-card{padding:28px 20px}
+  .qr-card h2{font-size:36px}
+}
+html,body{max-width:100%;overflow-x:hidden}
+.maze-view{position:relative;width:100%;max-width:100vw;overflow:hidden}
+.maze-header{min-width:0;max-width:100vw;overflow:hidden;flex-wrap:wrap;gap:10px}
+.maze-header>*{min-width:0;flex-shrink:1}
+.maze-header .brand{flex-shrink:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.game-status,.ability-status,.health-status,.room-label{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.start-game,.qr-button,.leave{flex-shrink:0;white-space:nowrap}
+.room-label{max-width:clamp(120px,18vw,230px)}
+@media(min-width:761px) and (max-width:1150px){
+  .maze-header{height:auto;min-height:76px;padding:12px 20px;align-content:center}
+  .maze-header .brand{flex:1 1 150px}
+  .game-status{flex:1 1 120px;margin:0}
+  .ability-status,.health-status{margin-right:0;max-width:120px}
+  .heal-meter{margin-right:0;flex:0 1 60px}
+  .start-game{margin-right:0;padding:9px 10px;font-size:10px}
+  .room-label{margin:0;max-width:145px}
+  .qr-button{margin:0;padding:7px 8px;font-size:10px}
+  .leave{padding:9px 10px;font-size:10px}
+  .maze-layout{min-height:calc(100svh - 76px)}
+}
+@media(max-width:760px){
+  .maze-view{display:flex;flex-direction:column}
+  .maze-header{flex:0 0 auto}
+  .maze-layout{flex:1 1 auto;height:auto!important;min-height:0!important}
+}
+.maze-header .brand{font-size:18px;letter-spacing:.1em}
+.maze-header .brand .brand-mark{font-size:25px}
+@media(max-width:760px){
+  .maze-header .brand{font-size:13px}
+  .maze-header .brand .brand-mark{font-size:18px}
+}
+@media(min-width:761px){.app-shell{grid-template-columns:2fr 3fr}}
+@media(min-width:761px){
+  .join-card{width:min(100%,560px)}
+  .join-card .mode-button,.join-card form > button{position:relative;justify-content:center;min-height:62px;font-size:14px;letter-spacing:.11em}
+  .join-card .mode-button span,.join-card form > button span{position:absolute;right:22px}
+}
+@media(max-width:760px){
+  .join-card{width:100%}
+  .join-card .mode-button,.join-card form > button{position:relative;justify-content:center;min-height:62px;font-size:14px;letter-spacing:.1em}
+  .join-card .mode-button span,.join-card form > button span{position:absolute;right:18px}
+}
+@media(min-width:761px){
+  .canvas-wrap{padding:20px}
+  .canvas-wrap canvas{width:100%;max-width:1200px;aspect-ratio:900 / 650}
+}
+@media(min-width:761px){
+  .canvas-wrap{padding:0}
+  .canvas-wrap canvas{width:100%;height:100%;max-width:none;max-height:none;aspect-ratio:auto}
+  .keys span:nth-child(1){grid-column:2;grid-row:1}
+  .keys span:nth-child(2){grid-column:3;grid-row:1}
+}
+@keyframes timerPulse{0%,100%{box-shadow:0 0 0 3px rgba(217,245,106,.08),0 0 18px rgba(217,245,106,.08)}50%{box-shadow:0 0 0 5px rgba(217,245,106,.16),0 0 24px rgba(217,245,106,.18)}}
+@media(min-width:761px){
+  .maze-header{position:relative;justify-content:flex-start}
+  .maze-header .game-status{position:absolute;left:50%;transform:translateX(-50%);margin:0;min-width:172px;padding:10px 17px;border:1px solid #617d68;background:#203a2c;color:var(--lime);text-align:center;letter-spacing:.14em;box-shadow:0 0 0 3px rgba(217,245,106,.08);transition:box-shadow .25s}
+  .maze-header .game-status.timer-active{animation:timerPulse 1.8s ease-in-out infinite}
+  .maze-header .game-status.timer-active::before{content:"";display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:var(--orange);box-shadow:0 0 10px var(--orange);vertical-align:1px}
+  .maze-header .ability-status,.maze-header .health-status,.maze-header .heal-meter,.maze-header .start-game{position:fixed;right:24px;z-index:4;margin:0}
+  .maze-header .ability-status{top:118px;padding:12px 14px;border:1px solid #53685a;background:#203a2c;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+  .maze-header .health-status{top:169px;padding:12px 14px;border:1px solid #6f5a45;background:#3a2d25;color:#ffb46b;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+  .maze-header .heal-meter{top:220px;width:120px;height:10px;margin:0;border-color:#53685a;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+  .maze-header .start-game{top:254px;padding:12px 15px;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+}
+.canvas-wrap{min-width:0;min-height:0;overflow:hidden}
+.canvas-wrap canvas{width:min(100%,900px);max-width:100%;max-height:100%;height:auto;aspect-ratio:900 / 650;object-fit:contain}
+.maze-view{height:100svh;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.maze-header{flex:0 0 auto}
+.maze-layout{flex:1 1 auto;height:auto;min-height:0}
+.canvas-wrap canvas{width:auto;height:auto;max-width:100%;max-height:100%}
+.canvas-wrap canvas.spectator-canvas{cursor:crosshair}
+@media(min-width:761px){
+  .canvas-wrap{padding:0!important;overflow:visible}
+  .canvas-wrap canvas{display:block;width:100%;height:100%;max-width:none;max-height:none;aspect-ratio:auto;object-fit:fill}
+}
+.intro-panel{position:relative;border-right:0}
+.intro-panel::after{content:"";position:absolute;z-index:1;top:0;right:-18px;width:36px;height:100%;pointer-events:none;background:linear-gradient(90deg,rgba(246,242,233,0),rgba(235,237,216,.72) 50%,rgba(228,240,204,0));filter:blur(7px)}
+@media(max-width:760px){.intro-panel::after{display:none}}

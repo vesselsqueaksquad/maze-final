@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Battle Maze</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .app-shell[hidden],.maze-view[hidden]{display:none!important}.mode-buttons{display:grid;gap:10px;margin-top:32px}.mode-button{margin:0!important;background:var(--orange);color:#fff;padding:18px 20px;width:100%;display:flex;justify-content:space-between;transition:.2s}.mode-button:hover{background:var(--ink);transform:translateY(-2px)}.mode-button-secondary{background:var(--ink)}.form-topline{display:flex;justify-content:space-between;align-items:center;margin:28px 0 -12px}.back-button{background:transparent!important;color:#78837a!important;padding:0!important;font-size:10px!important;width:auto!important}.selected-mode{font:10px 'DM Mono',monospace;color:var(--orange);letter-spacing:.12em}.player-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.host-badge,.hunter-badge,.dead-badge{font:9px 'DM Mono',monospace;letter-spacing:.08em;margin-left:auto}.host-badge{color:var(--lime)}.hunter-badge{color:var(--orange)}.dead-badge{color:#9aa59b}.kick-button{margin:0 0 0 8px!important;padding:5px 6px!important;width:auto!important;background:transparent!important;border:1px solid #53685a;color:#a5b0a2;font-size:9px!important}.kick-button:hover{background:var(--orange)!important;color:#fff!important}.game-status{font:10px 'DM Mono',monospace;letter-spacing:.1em;color:#8e9c8e;margin-left:auto;margin-right:18px}.ability-status,.health-status{font:10px 'DM Mono',monospace;letter-spacing:.08em;margin-right:18px}.ability-status{color:var(--orange)}.health-status{color:#ffb46b}.heal-meter{width:76px;height:8px;margin-right:18px;border:1px solid #53685a;background:#20362b}.heal-meter span{display:block;width:0;height:100%;background:var(--orange);transition:width .08s linear}.start-game{background:var(--lime);color:var(--ink);padding:10px 13px;margin-right:22px}.start-game:disabled{opacity:.45;cursor:not-allowed}.start-game:not(:disabled):hover{background:var(--orange);color:#fff}
+    .game-result{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:rgba(12,25,20,.72);pointer-events:none}.game-result span{font:600 clamp(42px,8vw,92px) 'Space Grotesk',sans-serif;letter-spacing:-.06em;color:var(--lime);text-align:center}.game-result[hidden]{display:none}
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <section class="intro-panel">
+      <div class="brand"><span class="brand-mark">➶</span> BATTLE MAZE <span class="status-dot"></span></div>
+      <div class="intro-copy">
+        <p class="eyebrow">REAL-TIME BATTLE</p>
+        <h1>Real PVP Combat!<br></h1>
+        <p class="lede">A real time maze battle for small groups. Join through room code, or QR code.</p>
+      </div>
+      <p class="version">BATTLE MAZE / 01</p>
+    </section>
+    <section class="join-panel">
+      <div class="join-card">
+        <div class="card-heading"><span class="small-kicker" id="mode-kicker">Choose your option</span><span class="tiny-badge">LIVE</span></div>
+        <h2 id="form-title">Join a room<br>Or create one!</h2>
+        <p class="muted" id="form-subtitle">Join a room or create one. Your choice!.</p>
+        <div class="mode-buttons" id="mode-buttons"><button type="button" class="mode-button" data-mode="create">CREATE ROOM <span>↗</span></button><button type="button" class="mode-button mode-button-secondary" data-mode="join">JOIN ROOM <span>→</span></button></div>
+        <div class="form-topline" id="form-topline" hidden><button type="button" class="back-button" id="back-button">← BACK</button><span class="selected-mode" id="selected-mode"></span></div>
+        <form id="join-form">
+          <label>ROOM CODE<input id="room" autocomplete="off" maxlength="32" placeholder="e.g. NIGHT-OWL!" required /></label>
+          <label>YOUR NAME<input id="name" autocomplete="nickname" maxlength="18" placeholder="e.g. Alex" required /></label>
+          <button type="submit" id="submit-button">CREATE ROOM <span>↗</span></button>
+          <p class="form-error" id="error"></p>
+        </form>
+        <p class="footnote"><span>●</span> No account needed. Just share the room code.</p>
+      </div>
+    </section>
+  </main>
+  <section class="maze-view" id="maze-view" hidden>
+    <div class="game-result" id="game-result" hidden><span id="game-result-text"></span></div>
+    <header class="maze-header"><div class="brand"><span class="brand-mark">➶</span> BATTLE MAZE <span class="status-dot"></span></div><div class="game-status" id="game-status">WAITING FOR HOST</div><div class="ability-status" id="ability-status" hidden></div><div class="heal-meter" id="heal-meter" hidden><span id="heal-meter-fill"></span></div><div class="health-status" id="health-status" hidden></div><button class="start-game" id="start-game" hidden>Start The Show!</button><div class="room-label">ROOM <strong id="room-label"></strong> <button id="copy-room">COPY</button></div><button class="leave" id="leave">LEAVE ROOM</button></header>
+    <div class="maze-layout"><aside class="room-sidebar"><p class="small-kicker">People<span id="count">0</span></p><div id="players"></div><div class="controls"><p class="small-kicker"></p><div class="keys"><span>W</span><span>E</span><span>A</span><span>S</span><span>D</span></div><p>Use WASD or arrow keys<br>to move.<br><br><strong>E</strong> interact with walls<br><strong>SPACE</strong> use ability</p></div></aside><div class="canvas-wrap"><canvas id="maze"></canvas><div class="canvas-note">PROCEDURALLY GENERATED <span>•</span> SHARED LIVE</diMOVEv></div></div>
+  </section>
+  <script src="/app.js"></script>
+</body>
+</html>
