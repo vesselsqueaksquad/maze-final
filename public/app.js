@@ -84,7 +84,7 @@ qrModal.innerHTML = '<div class="qr-card" role="dialog" aria-modal="true" aria-l
 view.append(qrModal);
 qrButton.addEventListener('click', () => {
   if (myId !== hostId || !roomCode) return;
-  const joinUrl = `${location.origin}${location.pathname}?room=${encodeURIComponent(roomCode)}`;
+  const joinUrl = `${location.origin}/?room=${encodeURIComponent(roomCode)}`;
   qrModal.querySelector('.qr-image').src = `https://api.qrserver.com/v1/create-qr-code/?size=320x320&data=${encodeURIComponent(joinUrl)}`;
   qrModal.querySelector('.qr-room strong').textContent = roomCode;
   qrModal.hidden = false;
@@ -112,7 +112,7 @@ form.addEventListener('submit', event => {
     if (message.type === 'hit') { speedBoostUntil = message.speedBoostUntil; speedBoostKind = 'hit'; }
     if (message.type === 'speed-boost-started') { speedBoostUntil = message.speedBoostUntil; speedBoostKind = 'ability'; }
     if (message.type === 'eliminated') { healingUntil = 0; gameStatus.textContent = 'ELIMINATED'; }
-    if (message.type === 'joined') { myId = message.id; roomCode = message.room; document.querySelector('#room-label').textContent = roomCode; }
+    if (message.type === 'joined') { myId = message.id; roomCode = message.room; history.replaceState(null, '', `/?room=${encodeURIComponent(roomCode)}`); document.querySelector('#room-label').textContent = roomCode; }
     if (message.type === 'room') { const localPlayer = players.find(player => player.id === myId), serverPlayer = message.players.find(player => player.id === myId); maze = message.maze; movableWalls = message.movableWalls || []; hostId = message.hostId; players = message.players; if (localPlayer && serverPlayer && Math.hypot(localPlayer.x - serverPlayer.x, localPlayer.y - serverPlayer.y) < 0.5) { serverPlayer.x = localPlayer.x; serverPlayer.y = localPlayer.y; } draw(); updatePlayers(); }
   };
   socket.onerror = () => { landing.hidden = false; view.hidden = true; error.textContent = 'Could not connect. Is the server running?'; };

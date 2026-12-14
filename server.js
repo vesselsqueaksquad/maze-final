@@ -204,7 +204,11 @@ function endGame(room, winner) {
 }
 
 const server = http.createServer((req, res) => {
-  const file = req.url === '/' ? '/index.html' : req.url;
+  // Query parameters belong to the application, not to the static file path.
+  // Without stripping the query, /?room=ROOM is looked up as a filename and
+  // the browser receives a 404 before the client can read the room code.
+  const requestPath = new URL(req.url, `http://${req.headers.host || 'localhost'}`).pathname;
+  const file = requestPath === '/' ? '/index.html' : requestPath;
   const filePath = path.join(__dirname, 'public', path.normalize(file));
   if (!filePath.startsWith(path.join(__dirname, 'public'))) return res.writeHead(404).end();
   fs.readFile(filePath, (error, data) => {
