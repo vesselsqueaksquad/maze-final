@@ -14,6 +14,8 @@ let spectateTargetId = null;
 let renderCamera = { x: 0, y: 0, sizeX: 48, sizeY: 48, fullMap: false };
 const PLAYER_ZOOM = 1.2;
 const camera = { width: 900, height: 650, tileSize: 48 };
+const mobileViewport = matchMedia('(max-width: 760px), (orientation: landscape) and (max-height: 600px)');
+const mobileCanvas = () => mobileViewport.matches;
 
 // Keep the camera viewport a fixed size in world space. Browser zoom can make
 // the canvas look smaller, but it cannot reveal more of the maze.
@@ -23,7 +25,9 @@ let canvasScale = 1;
 function resizeCamera() {
   const bounds = canvas.getBoundingClientRect();
   if (!bounds.width || !bounds.height) return;
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  // A high-DPI backing canvas is expensive on phones. CSS still keeps the
+  // canvas sharp enough at this size, while desktop retains its normal DPR.
+  const dpr = mobileCanvas() ? 1 : Math.min(window.devicePixelRatio || 1, 2);
   const nextWidth = Math.round(bounds.width), nextHeight = Math.round(bounds.height);
   if (camera.width === nextWidth && camera.height === nextHeight && canvasScale === dpr) return;
   camera.width = nextWidth;
@@ -208,7 +212,7 @@ function tick(time) {
   const movementAllowed = !isMobilePortrait() && !countdownEnd && (!gameEndsAt || Date.now() < gameEndsAt) && gameResult.hidden;
   if (me && me.alive && maze && movementAllowed) {
     let dx = 0, dy = 0; if (keys.w || keys.arrowup) dy -= 1; if (keys.s || keys.arrowdown) dy += 1; if (keys.a || keys.arrowleft) dx -= 1; if (keys.d || keys.arrowright) dx += 1;
-    if (dx || dy) { const length = Math.hypot(dx, dy); dx /= length; dy /= length; lastDirection = { x: Math.abs(dx) >= Math.abs(dy) ? Math.sign(dx) : 0, y: Math.abs(dy) > Math.abs(dx) ? Math.sign(dy) : 0 }; const speed = Date.now() < speedBoostUntil ? (speedBoostKind === 'ability' ? .09 : .12) : .075, nx = me.x + dx * speed, ny = me.y + dy * speed; if (canMove(nx, me.y)) me.x = nx; if (canMove(me.x, ny)) me.y = ny; if (socket?.readyState === 1 && time - lastSent > 45) { socket.send(JSON.stringify({ type:'move', x:me.x, y:me.y })); lastSent = time; } }
+    if (dx || dy) { const length = Math.hypot(dx, dy); dx /= length; dy /= length; lastDirection = { x: Math.abs(dx) >= Math.abs(dy) ? Math.sign(dx) : 0, y: Math.abs(dy) > Math.abs(dx) ? Math.sign(dy) : 0 }; const speed = Date.now() < speedBoostUntil ? (speedBoostKind === 'ability' ? .09 : .12) : .075, nx = me.x + dx * speed, ny = me.y + dy * speed; if (canMove(nx, me.y)) me.x = nx; if (canMove(me.x, ny)) me.y = ny; if (socket?.readyState === 1 && time - lastSent > 70) { socket.send(JSON.stringify({ type:'move', x:me.x, y:me.y })); lastSent = time; } }
     draw();
   }
   requestAnimationFrame(tick);
@@ -275,7 +279,7 @@ function draw() {
     ctx.save(); ctx.translate(x, y - bob); ctx.scale(verticalFacing ? avatarScale : facingX * avatarScale, avatarScale);
     ctx.fillStyle='#0d1d17'; ctx.beginPath(); ctx.ellipse(-5, 10 + walkCycle * 2, 4, 2.5, 0, 0, Math.PI * 2); ctx.fill();
     ctx.beginPath(); ctx.ellipse(5, 10 - walkCycle * 2, 4, 2.5, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.ellipse(0, 0, 11, 10, 0, 0, Math.PI * 2); ctx.fillStyle=player.color; ctx.shadowColor=player.color; ctx.shadowBlur=player.id===myId?18:6; ctx.fill();
+    ctx.beginPath(); ctx.ellipse(0, 0, 11, 10, 0, 0, Math.PI * 2); ctx.fillStyle=player.color; ctx.shadowColor=player.color; ctx.shadowBlur=mobileCanvas() ? 0 : player.id===myId?18:6; ctx.fill();
     ctx.shadowBlur=0; ctx.fillStyle='#16251f';
     if (verticalFacing) {
       const eyeY = facingY > 0 ? 3 : -3;
