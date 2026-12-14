@@ -140,6 +140,15 @@ html,body{max-width:100%;overflow-x:hidden}
   .touch-controls .touch-ability{width:112px;height:42px;border:1px solid #6e8872;border-radius:7px;background:rgba(22,37,31,.9);color:#d9f56a;font:500 10px 'DM Mono',monospace;pointer-events:auto;touch-action:none}
   .touch-controls .touch-action{position:relative;right:auto;left:auto;bottom:auto;width:72px;height:72px;border:1px solid #936e55;border-radius:50%;background:rgba(22,37,31,.9);color:#ffb46b;font:500 15px 'DM Mono',monospace;pointer-events:auto;touch-action:none}
 }
+/* Keep only the player list at the top of the mobile game view. */
+@media (max-width:760px), (orientation:landscape) and (max-height:600px){
+  .maze-layout{position:relative}
+  .room-sidebar{display:block;position:absolute;top:0;left:0;z-index:3;border:0;padding:10px 14px;background:rgba(22,37,31,.72);pointer-events:none}
+  .room-sidebar .controls{display:none}
+  .room-sidebar .small-kicker{display:block;margin:0;color:#8c9b8e}
+  .room-sidebar .small-kicker span{color:var(--lime);margin-left:7px}
+  .room-sidebar .player{display:flex;margin:6px 0;font-size:11px}
+}
 @media(min-width:761px){
   .canvas-wrap{padding:20px}
   .canvas-wrap canvas{width:100%;max-width:1200px;aspect-ratio:900 / 650}
